@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Low-Energy Paperwork Guide — A gentle, step-by-step manual for tackling mail, bills, forms, and filing. Designed for ADHD, low energy, and zero shame. Credit: Asdale Dynamics, LLC.">
+  <title>Low-Energy Paperwork Guide | Asdale Dynamics, LLC</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #555;
+      --accent: #0d6efd;
+      --accent-soft: #e7f1ff;
+      --border: #ddd;
+      --card: white;
+      --shadow: 0 2px 8px rgba(0,0,0,0.06);
+      --radius: 12px;
+      --max-width: 720px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --fg: #f0f0f0;
+        --muted: #aaa;
+        --accent: #6ea8fe;
+        --accent-soft: #1e3a5f;
+        --border: #333;
+        --card: #1e1e1e;
+        --shadow: 0 2px 8px rgba(0,0,0,0.3);
+      }
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .skip-link {
+      position: absolute; top: -100%; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: white; padding: 12px 24px;
+      border-radius: var(--radius); z-index: 1000; text-decoration: none; font-weight: 600;
+    }
+    .skip-link:focus { top: 16px; }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 40px); font-weight: 700; }
+    header .subtitle { color: var(--muted); font-size: clamp(16px, 2.5vw, 20px); margin: 0 0 16px; }
+    header .credit { font-size: 14px; color: var(--muted); }
+    nav.toc {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky; top: 0; z-index: 100;
+      overflow-x: auto; white-space: nowrap;
+    }
+    nav.toc ul { margin: 0; padding: 0; list-style: none; display: flex; gap: 12px; flex-wrap: wrap; }
+    nav.toc a {
+      display: inline-block; padding: 8px 14px; background: var(--accent-soft);
+      color: var(--accent); border-radius: 999px; text-decoration: none;
+      font-size: 14px; font-weight: 500; transition: background 0.2s, color 0.2s;
+    }
+    nav.toc a:hover { background: var(--accent); color: white; }
+    main { max-width: var(--max-width); margin: 0 auto; padding: 32px 24px 64px; }
+    article section { margin-bottom: 48px; }
+    h2 { font-size: clamp(22px, 3.5vw, 28px); margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: inline-block; }
+    h3 { font-size: clamp(18px, 2.5vw, 22px); margin: 24px 0 12px; color: var(--fg); }
+    h4 { font-size: 16px; margin: 16px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    p { margin: 0 0 16px; }
+    ul, ol { margin: 0 0 16px; padding-left: 24px; }
+    li { margin: 8px 0; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { text-decoration: none; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 24px 0;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { padding: 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    tr:nth-child(even) td { background: var(--accent-soft); }
+    code { background: var(--accent-soft); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: var(--radius); overflow-x: auto; font-size: 13px; line-height: 1.5; }
+    pre code { background: none; color: inherit; padding: 0; }
+    blockquote { border-left: 4px solid var(--accent); padding-left: 16px; margin: 16px 0; color: var(--muted); font-style: italic; }
+    .mantra {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      margin: 24px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-style: italic;
+    }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { position: relative; padding-left: 32px; margin: 12px 0; }
+    .checklist li::before { content: "☐"; position: absolute; left: 0; top: 0; font-size: 18px; color: var(--accent); }
+    .print-note { font-size: 13px; color: var(--muted); font-style: italic; }
+    .label-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
+    .label-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .label-card.primary { border-color: var(--accent); }
+    .label-icon { font-size: 32px; }
+    .label-info h4 { margin: 0 0 4px; font-size: 16px; }
+    .label-info p { margin: 0; font-size: 13px; color: var(--muted); }
+    .color-bar { height: 6px; border-radius: 3px; margin: 8px 0; }
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); }
+    @media print {
+      nav.toc, .skip-link { display: none; }
+      main { padding: 0; max-width: none; }
+      body { font-size: 12pt; line-height: 1.5; }
+      .card { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  <header>
+    <h1>Low-Energy Paperwork Guide</h1>
+    <p class="subtitle">A gentle, step-by-step manual for tackling mail, bills, forms, and filing — designed for low energy, ADHD brains, and zero shame.</p>
+    <p class="credit">Credit: Asdale Dynamics, LLC</p>
+  </header>
+  
+  <nav class="toc" aria-label="Table of Contents">
+    <ul>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#setup">5-Minute Setup</a></li>
+      <li><a href="#sorting">Sorting System</a></li>
+      <li><a href="#daily">Daily Micro-Sessions</a></li>
+      <li><a href="#weekly">Weekly Rhythm</a></li>
+      <li><a href="#paper-types">Paper Types</a></li>
+      <li><a href="#labels">Printable Labels</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#longterm">Long-Term System</a></li>
+    </ul>
+  </nav>
+  
+  <main id="main">
+    <section id="philosophy">
+      <h2>The Core Philosophy</h2>
+      <p>Most productivity advice assumes you have sustained focus, energy for dozens of decisions, a shame-free relationship with paperwork, and the executive function to maintain complex systems. <strong>This guide assumes none of those things.</strong></p>
+      
+      <div class="card">
+        <h3>If you're here, you probably know the cycle:</h3>
+        <ol>
+          <li>Mail arrives. You mean to deal with it "later."</li>
+          <li>Later becomes days. Days become weeks.</li>
+          <li>The pile grows. Shame grows with it.</li>
+          <li>A crisis hits — shut-off notice, collections call, expired registration.</li>
+          <li>You panic-process everything in one exhausted, miserable session.</li>
+          <li>You swear "never again." Two weeks later, the cycle repeats.</li>
+        </ol>
+        <p><strong>This is not a character flaw. This is executive dysfunction.</strong></p>
+      </div>
+      
+      <p>Your brain struggles with:</p>
+      <ul>
+        <li><strong>Initiation</strong> — starting a boring, ambiguous task</li>
+        <li><strong>Decision fatigue</strong> — every piece asks "what is this? what do I do? where does it go?"</li>
+        <li><strong>Working memory</strong> — holding steps while executing them</li>
+        <li><strong>Time blindness</strong> — "later" doesn't exist; only "now" and "not now"</li>
+        <li><strong>Emotional regulation</strong> — shame, overwhelm, avoidance</li>
+      </ul>
+      
+      <p>This guide removes decisions. It gives you physical tools you can touch. It breaks everything into 5-minute sessions you can do on your worst days. And it never, ever shames you.</p>
+      
+      <h3>The Five Principles</h3>
+      <div class="label-grid">
+        <div class="label-card primary">
+          <span class="label-icon">⏱️</span>
+          <div class="label-info">
+            <h4>Five Minutes Is the Unit</h4>
+            <p>Every session has a hard stop at 5 minutes. Consistency beats intensity.</p>
+          </div>
+        </div>
+        <div class="label-card primary">
+          <span class="label-icon">🎯</span>
+          <div class="label-info">
+            <h4>Zero Decisions Per Item</h4>
+            <p>The sorting labels make the decision for you. Match the paper to the label. Done.</p>
+          </div>
+        </div>
+        <div class="label-card primary">
+          <span class="label-icon">📄</span>
+          <div class="label-info">
+            <h4>Physical First, Digital Later</h4>
+            <p>Touch the paper. Sort the paper. Digitizing comes after the pile is gone — if ever.</p>
+          </div>
+        </div>
+        <div class="label-card primary">
+          <span class="label-icon">💚</span>
+          <div class="label-info">
+            <h4>No Shame, No "Should"</h4>
+            <p>You are not behind. You are not broken. You are starting now with today's energy.</p>
+          </div>
+        </div>
+        <div class="label-card primary">
+          <span class="label-icon">👁️</span>
+          <div class="label-info">
+            <h4>Progress Is Visible</h4>
+            <p>A shrinking pile. A growing "Done" stack. Your brain needs to see progress.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="setup">
+      <h2>Getting Started: Your 5-Minute Setup</h2>
+      
+      <h3>What You Need (Gather Now, 2 Minutes)</h3>
+      <ul class="checklist">
+        <li>This guide (printed or on screen)</li>
+        <li>Printable labels (from <code>labels/</code> folder — print on regular paper, cut apart)</li>
+        <li>6–8 containers (shoeboxes, baskets, paper trays, folded cardstock boxes)</li>
+        <li>Timer (phone, microwave, Alexa — anything with an alarm)</li>
+        <li>Recycling bin and shredder/trash within arm's reach</li>
+        <li>Pen (just one)</li>
+      </ul>
+      
+      <h3>Set Up Your Sorting Station (3 Minutes)</h3>
+      <ol>
+        <li>Clear a 2×3 foot space — kitchen table, counter, cleared floor area.</li>
+        <li>Place your 6–8 containers in a row.</li>
+        <li>Tape one label to the front of each container (see <a href="#labels">labels section</a>).</li>
+        <li>Put the timer, pen, and shredder/trash bins at the ends of the row.</li>
+      </ol>
+      <p><strong>That's it. You're ready.</strong></p>
+    </section>
+    
+    <section id="sorting">
+      <h2>The Sorting System</h2>
+      
+      <h3>The Golden Rule</h3>
+      <div class="mantra">One Touch. One Decision. One Container.</div>
+      <p>Pick up <strong>one</strong> piece of mail. Read <strong>only enough</strong> to know which label it matches. Drop it in that container. <strong>Do not open envelopes you'll trash.</strong> Do not read the whole bill. Do not set anything aside to "look at later."</p>
+      
+      <h3>The 8 Categories</h3>
+      <table>
+        <thead>
+          <tr><th>Label</th><th>What Goes In</th><th>Examples</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>🗑 <strong>TRASH/RECYCLE</strong></td><td>Junk, catalogs, envelopes, anything you don't need</td><td>Credit card offers, grocery flyers, charity solicitations, empty envelopes</td></tr>
+          <tr><td>🔒 <strong>SHRED</strong></td><td>Anything with personal identifiers</td><td>Pre-approved credit offers, old bank statements, medical EOBs, SSN/account numbers</td></tr>
+          <tr><td>💰 <strong>PAY NOW</strong></td><td>Bills with due dates ≤ 14 days out</td><td>Electric, water, internet, credit card minimums, medical bills, rent/mortgage</td></tr>
+          <tr><td>✅ <strong>ACTION NEEDED</strong></td><td>Requires you to DO something (not just pay)</td><td>Forms to complete, letters needing response, appointment scheduling, rebate claims</td></tr>
+          <tr><td>🏠 <strong>FILE: HOUSE/AUTO</strong></td><td>Home and vehicle records</td><td>Insurance policies, registration, repair receipts, property tax, lease/mortgage docs</td></tr>
+          <tr><td>💵 <strong>FILE: MONEY</strong></td><td>Financial records</td><td>Bank statements, brokerage statements, tax documents, pay stubs, retirement accounts</td></tr>
+          <tr><td>🏥 <strong>FILE: HEALTH</strong></td><td>Medical and wellness</td><td>EOBs, prescription receipts, immunization records, dental/vision claims, HSA/FSA</td></tr>
+          <tr><td>👤 <strong>FILE: PERSONAL</strong></td><td>Identity and life documents</td><td>Birth certificates, passports, SSN cards, marriage license, diplomas, sentimental</td></tr>
+        </tbody>
+      </table>
+      
+      <h3>Decision Tree (If You're Stuck)</h3>
+      <pre><code>Is it trash/junk? → TRASH/RECYCLE
+   |
+   +-- Has SSN, account #, medical info? → SHRED
+   |
+   +-- Is it a bill due soon? → PAY NOW
+   |
+   +-- Do I need to DO something? → ACTION NEEDED
+   |
+   +-- House/car/insurance/repair? → FILE: HOUSE/AUTO
+   |
+   +-- Bank/tax/investment/pay? → FILE: MONEY
+   |
+   +-- Medical/dental/prescription? → FILE: HEALTH
+   |
+   +-- ID/certificate/sentimental? → FILE: PERSONAL</code></pre>
+      
+      <h3>Pro Tips for Low-Energy Days</h3>
+      <ul>
+        <li><strong>Don't open junk envelopes.</strong> Toss the whole thing in TRASH/RECYCLE.</li>
+        <li><strong>Pre-sort at the mailbox.</strong> Stand over recycling bin. Junk goes straight in. Only bring "real" mail inside.</li>
+        <li><strong>Batch shred weekly.</strong> Don't shred piece by piece. Fill the SHRED box, then shred once a week.</li>
+        <li><strong>Use the "mystery" rule.</strong> If you genuinely can't decide in 3 seconds → <strong>ACTION NEEDED</strong>. Decide later when you have more brain.</li>
+      </ul>
+    </section>
+    
+    <section id="daily">
+      <h2>Daily Micro-Sessions</h2>
+      
+      <h3>The 5-Minute Sort (Do This Daily, or Whenever You Can)</h3>
+      
+      <h4>Setup (30 seconds)</h4>
+      <ol>
+        <li>Set timer for 5 minutes.</li>
+        <li>Bring today's mail + any stray papers to your station.</li>
+        <li>Have recycling/shred bins ready.</li>
+      </ol>
+      
+      <h4>Sort (4 minutes)</h4>
+      <ol>
+        <li>Pick up one item.</li>
+        <li>Match to label. Drop in container.</li>
+        <li>Repeat until timer dings.</li>
+      </ol>
+      
+      <h4>Reset (30 seconds)</h4>
+      <ol>
+        <li>Empty TRASH/RECYCLE into main bin.</li>
+        <li>If SHRED is full, shred or set by door for drop-off.</li>
+        <li>Leave other containers as-is — they're waiting for weekly session.</li>
+      </ol>
+      
+      <p><strong>That's the whole daily practice. 5 minutes. Done.</strong></p>
+      
+      <h3>When You Can't Even Do 5 Minutes</h3>
+      <ul>
+        <li><strong>1-minute version:</strong> Sort only the top 5 pieces of the pile. Walk away.</li>
+        <li><strong>Zero-minute version:</strong> Put the whole pile in a "TO SORT" box. Deal tomorrow. <strong>No shame.</strong></li>
+        <li><strong>Energy accounting:</strong> If sorting feels impossible, ask: "Can I do 2 minutes?" If no, "Can I do 30 seconds?" If no, put it in the box and forgive yourself.</li>
+      </ul>
+      
+      <h3>Building the Habit (Without Willpower)</h3>
+      <ul>
+        <li><strong>Anchor it:</strong> Sort mail immediately after an existing habit (morning coffee, unlocking door, feeding pet).</li>
+        <li><strong>Visual cue:</strong> Keep the sorting station visible, not hidden in a closet.</li>
+        <li><strong>Track streaks, not perfection:</strong> Mark a calendar X for each day you sort anything. Aim for 4/7 days, not 7/7.</li>
+        <li><strong>Pair it:</strong> Listen to a podcast, audiobook, or music only while sorting.</li>
+      </ul>
+    </section>
+    
+    <section id="weekly">
+      <h2>Weekly Rhythm</h2>
+      
+      <h3>The 20-Minute Weekly Session (Pick One Consistent Day/Time)</h3>
+      <p>This is where "sorted" becomes "handled."</p>
+      
+      <h4>Part 1: PAY NOW (5–10 minutes)</h4>
+      <ol>
+        <li>Open PAY NOW container.</li>
+        <li>For each bill: <strong>Pay it now.</strong> Online, app, phone, check — whatever works.</li>
+        <li><strong>Mark it:</strong> Write "PAID + date + confirmation #" on the bill.</li>
+        <li>Move to appropriate FILE container (usually MONEY or HOUSE/AUTO).</li>
+        <li>If you can't pay one: Call the company now (or schedule the call in ACTION NEEDED). Ask for extension/payment plan. Write the agreement on the bill.</li>
+      </ol>
+      
+      <h4>Part 2: ACTION NEEDED (5–10 minutes)</h4>
+      <ol>
+        <li>Open ACTION NEEDED container.</li>
+        <li>For each item: <strong>Do the one next step.</strong> Not the whole project. One step.
+          <ul>
+            <li>Form to fill? → Fill page 1 only. Or: "Scan and email."</li>
+            <li>Call to make? → Dial the number. Leave VM if needed. Write "Called [date] — left VM" on paper.</li>
+            <li>Appointment to schedule? → Open calendar. Book it. Write confirmation on paper.</li>
+            <li>Rebate? → Fill form. Staple receipt. Mail it.</li>
+          </ul>
+        </li>
+        <li>After the step: Move to appropriate FILE container, or back to ACTION NEEDED if more steps remain (write next step on a sticky note).</li>
+      </ol>
+      
+      <h4>Part 3: FILE THE REST (2–3 minutes)</h4>
+      <ol>
+        <li>Quickly flip through HOUSE/AUTO, MONEY, HEALTH, PERSONAL containers.</li>
+        <li>Drop each into your long-term filing (see <a href="#longterm">Building Your Long-Term System</a>).</li>
+        <li>Empty containers back to station.</li>
+      </ol>
+      
+      <h4>Part 4: SHRED &amp; CELEBRATE (1 minute)</h4>
+      <ol>
+        <li>Shred SHRED box contents.</li>
+        <li><strong>Acknowledge:</strong> "I handled my paperwork this week." Say it out loud. Check your streak calendar.</li>
+      </ol>
+    </section>
+    
+    <section id="paper-types">
+      <h2>Handling Specific Paper Types</h2>
+      
+      <h3>Bills &amp; Statements</h3>
+      <ul>
+        <li><strong>Autopay is your friend.</strong> Set up for all recurring fixed amounts (rent, internet, phone, subscriptions).</li>
+        <li><strong>Variable bills (electric, water, credit cards):</strong> Set calendar reminder 3 days before due date. Pay during weekly session.</li>
+        <li><strong>Paper statements:</strong> Opt out if possible. If not, file in MONEY after paying. Shred after 1 year (keep tax-related 7 years).</li>
+      </ul>
+      
+      <h3>Medical Paperwork (EOBs, Bills, Receipts)</h3>
+      <ul>
+        <li><strong>EOB (Explanation of Benefits):</strong> Not a bill. File in HEALTH. Match to actual bill when it arrives.</li>
+        <li><strong>Medical bills:</strong> Verify insurance paid first. If you owe, goes to PAY NOW. If confused → ACTION NEEDED ("Call billing dept").</li>
+        <li><strong>Prescriptions:</strong> Staple receipt to bottle label (or photo it). File in HEALTH for HSA/FSA/tax.</li>
+        <li><strong>Immunization records:</strong> Keep forever in PERSONAL or HEALTH. Photo/scan for backup.</li>
+      </ul>
+      
+      <h3>Tax Documents</h3>
+      <ul>
+        <li><strong>W-2, 1099, 1098, 1095:</strong> File in MONEY immediately. These are "do not lose" items.</li>
+        <li><strong>Deduction receipts:</strong> File in MONEY. Use a "TAX YEAR 20XX" subfolder.</li>
+        <li><strong>Shred after 7 years</strong> (IRS audit window).</li>
+      </ul>
+      
+      <h3>Insurance Papers</h3>
+      <ul>
+        <li><strong>Policy declarations:</strong> Keep current year in HOUSE/AUTO or HEALTH. Shred old policies.</li>
+        <li><strong>Claims/EOBs:</strong> File in HEALTH (medical) or HOUSE/AUTO (home/auto). Keep until claim fully resolved + 1 year.</li>
+        <li><strong>ID cards:</strong> Keep in wallet. Photo backup on phone.</li>
+      </ul>
+      
+      <h3>Government Mail (IRS, DMV, SSA, Jury Duty, Voting)</h3>
+      <ul>
+        <li><strong>Open immediately.</strong> These have hard deadlines.</li>
+        <li><strong>Action required?</strong> → ACTION NEEDED. Do the thing this week.</li>
+        <li><strong>Informational?</strong> → FILE: PERSONAL (or relevant category).</li>
+        <li><strong>Scam check:</strong> IRS/DMV/SSA never call demanding immediate payment. Never give SSN over phone. Verify via official .gov website.</li>
+      </ul>
+      
+      <h3>School/Kids' Papers</h3>
+      <ul>
+        <li><strong>Permission slips, forms:</strong> ACTION NEEDED → complete → return to backpack.</li>
+        <li><strong>Artwork, awards:</strong> One "keep" box per child per year. Photo the rest. Toss photos after digital backup.</li>
+        <li><strong>Report cards, transcripts:</strong> FILE: PERSONAL.</li>
+      </ul>
+      
+      <h3>Sentimental Mail (Cards, Letters, Kids' Notes)</h3>
+      <ul>
+        <li><strong>Display for 2 weeks</strong> (fridge, bulletin board).</li>
+        <li><strong>Then:</strong> Keep 1–2 per sender per year in FILE: PERSONAL. Photo the rest. Recycle originals.</li>
+        <li><strong>Guilt check:</strong> Throwing away a birthday card doesn't erase the love. The person who sent it wants you happy, not burdened.</li>
+      </ul>
+    </section>
+    
+    <section id="labels">
+      <h2>Printable Labels &amp; Tools</h2>
+      <p>All files are in the <code>labels/</code> folder as SVG (editable) and can be exported to PDF for printing.</p>
+      
+      <table>
+        <thead>
+          <tr><th>File</th><th>Purpose</th><th>Print On</th><th>Quantity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>container-labels.svg</code></td><td>8 category labels for sorting bins</td><td>Regular paper or cardstock</td><td>1 set</td></tr>
+          <tr><td><code>timer-cards.svg</code></td><td>6 micro-session reminder cards</td><td>Cardstock or paper + laminate</td><td>1 sheet (6 cards)</td></tr>
+          <tr><td><code>weekly-checklist.svg</code></td><td>Reusable weekly session checklist</td><td>Paper + laminate/sleeve</td><td>1 per week (or laminate 1)</td></tr>
+          <tr><td><code>mystery-sticky.svg</code></td><td>Decision sticky notes for unsure papers</td><td>Sticky note paper (3×3")</td><td>1 pad (12 notes)</td></tr>
+          <tr><td><code>crisis-card.svg</code></td><td>Emergency mode instruction card</td><td>Cardstock</td><td>1 card</td></tr>
+        </tbody>
+      </table>
+      
+      <h3>Quick Start (5 Minutes)</h3>
+      <ol>
+        <li>Open <code>labels/</code> folder</li>
+        <li>Print <code>container-labels.svg</code> on regular paper</li>
+        <li>Cut along solid lines</li>
+        <li>Tape to your 6–8 containers</li>
+        <li><strong>You're live.</strong> Print the rest when you have energy.</li>
+      </ol>
+      
+      <h3>No Printer? No Problem.</h3>
+      <p><strong>Hand-write labels on:</strong></p>
+      <ul>
+        <li>Masking tape + marker (containers)</li>
+        <li>Index cards cut in half (timer cards)</li>
+        <li>Sticky notes (mystery stickies, crisis card)</li>
+        <li>Notebook page (weekly checklist)</li>
+      </ul>
+      <p><strong>The system works with handwritten labels.</strong> Printable versions are just prettier.</p>
+      
+      <h3>Container Labels Detail</h3>
+      <p>Each label includes a large icon, category name, subtext reminder, and color band. Cut along horizontal lines, tape to containers with clear packing tape for durability.</p>
+      
+      <h3>Timer Cards Detail</h3>
+      <p>6 business-card-sized reminders: "5 MIN SORT → DONE", "1 PIECE AT A TIME", "NO DECISIONS — JUST MATCH", "TRASH THE ENVELOPE", "SHRED THE SENSITIVE", "DONE > PERFECT". Keep deck at station, draw one each session.</p>
+      
+      <h3>Weekly Checklist Detail</h3>
+      <p>Print, slide into sheet protector, use dry-erase marker. Sections for PAY NOW, ACTION NEEDED, FILE &amp; SHRED, STREAK (7-day boxes), and NOTES.</p>
+      
+      <h3>Mystery Sticky Notes Detail</h3>
+      <p>3×3" sticky notes with decision tree. When a paper stumps you >3 seconds: peel sticky, stick on paper, toss in ACTION NEEDED. Weekly: read sticky, decide, remove, file.</p>
+      
+      <h3>Crisis Card Detail</h3>
+      <p>Postcard-sized emergency card: "BREATHE. 10 MINUTES ONLY." 6-step triage. Keep copies at station, in kitchen drawer, car, Go Bag, phone photo.</p>
+    </section>
+    
+    <section id="troubleshooting">
+      <h2>Troubleshooting &amp; Common Stuck Points</h2>
+      
+      <details>
+        <summary><strong>"I Have 6 Months of Mail Piled Up"</strong></summary>
+        <p><strong>Don't sort it all.</strong> That's a project, not a session.</p>
+        <ol>
+          <li>Get a banker's box. Label "OLD MAIL — PRE-[TODAY'S DATE]".</li>
+          <li>Dump everything older than 2 weeks in it. Tape shut. Put in closet.</li>
+          <li>Start the system today with today's mail.</li>
+          <li>Once the daily/weekly rhythm is solid (2–3 weeks), schedule one 20-min session to sort the box. Or don't. Shred the whole box after 1 year if untouched. <strong>Permission granted.</strong></li>
+        </ol>
+      </details>
+      
+      <details>
+        <summary><strong>"I'm Afraid I'll Throw Away Something Important"</strong></summary>
+        <ul>
+          <li><strong>Shred bin is your safety net.</strong> If unsure → SHRED (not trash). Shredded = unrecoverable but safe.</li>
+          <li><strong>The "mystery" rule:</strong> If truly stuck → ACTION NEEDED. You'll decide later with fresh brain.</li>
+          <li><strong>Photo first:</strong> Phone camera the document, then sort. Digital backup = peace of mind.</li>
+        </ul>
+      </details>
+      
+      <details>
+        <summary><strong>"I Open a Bill and Freeze — Can't Deal With the Amount"</strong></summary>
+        <ol>
+          <li><strong>Don't open it during daily sort.</strong> PAY NOW container stays sealed until weekly session.</li>
+          <li><strong>Weekly session:</strong> Open, pay minimum, mark PAID. Done.</li>
+          <li><strong>If you truly can't pay:</strong> Call the number on the bill during weekly session. Say: "I'm having trouble. What are my options?" Utilities have payment plans. Medical bills negotiate. Credit cards have hardship programs. <strong>The call is the action.</strong></li>
+        </ol>
+      </details>
+      
+      <details>
+        <summary><strong>"I Keep Forgetting to Do the Weekly Session"</strong></summary>
+        <ul>
+          <li><strong>Calendar block:</strong> 30 min recurring. Treat like a work meeting.</li>
+          <li><strong>Body double:</strong> Do it while on phone with friend, or during a favorite show (muted during calls).</li>
+          <li><strong>Lower the bar:</strong> "I'll just do PAY NOW." Often momentum carries you through the rest.</li>
+          <li><strong>Missed a week?</strong> Next week do two sessions. Or don't. The system survives gaps.</li>
+        </ul>
+      </details>
+      
+      <details>
+        <summary><strong>"My Partner/Roommate Adds to the Pile"</strong></summary>
+        <ul>
+          <li><strong>Two stations:</strong> Each person gets their own sorting row. Shared bills → whoever sees it first.</li>
+          <li><strong>Shared ACTION NEEDED:</strong> One container, two colors of sticky notes (yours/theirs).</li>
+          <li><strong>Weekly sync:</strong> 5 min together — "Anything urgent in your ACTION box?"</li>
+        </ul>
+      </details>
+      
+      <details>
+        <summary><strong>"I Have No Space for Containers"</strong></summary>
+        <ul>
+          <li><strong>Vertical:</strong> Magazine files on a shelf.</li>
+          <li><strong>Collapsible:</strong> Fabric bins that fold flat.</li>
+          <li><strong>Minimal:</strong> 4 labeled ziploc bags taped to wall/cabinet door.</li>
+          <li><strong>Digital hybrid:</strong> Scan → sort in app → recycle paper immediately. (Only if you'll actually do the scanning.)</li>
+        </ul>
+      </details>
+      
+      <details>
+        <summary><strong>"I Feel Ashamed of My Pile"</strong></summary>
+        <div class="mantra">Paperwork is a maintenance task, like dishes or laundry. It reflects your executive function, not your worth. You are building a system that works for your brain. That is smart, not shameful.</div>
+        <p>Then: Set timer. Sort 5 pieces. That's the antidote.</p>
+      </details>
+    </section>
+    
+    <section id="longterm">
+      <h2>Building Your Long-Term System</h2>
+      
+      <h3>Filing Cabinet Alternative (No Cabinet Needed)</h3>
+      <p><strong>Banker's boxes + hanging folders = $15, fits in closet.</strong></p>
+      
+      <h4>Setup (one-time, 20 minutes)</h4>
+      <ol>
+        <li>Buy 2–3 banker's boxes with lids.</li>
+        <li>Buy 25 hanging folders + tabs.</li>
+        <li>Label folders to match your 8 categories (subdivide as needed):</li>
+      </ol>
+      
+      <pre><code>BOX 1: HOUSE & AUTO
+  ▸ Insurance — Home
+  ▸ Insurance — Auto
+  ▸ Registration & Titles
+  ▸ Repairs & Maintenance
+  ▸ Property Tax / Lease / Mortgage
+
+BOX 2: MONEY & TAX
+  ▸ Bank Statements — [Year]
+  ▸ Credit Card Statements — [Year]
+  ▸ Tax Returns — [Year] (keep 7 yrs)
+  ▸ Tax Docs — [Year] (W-2, 1099, receipts)
+  ▸ Investment/Retirement Statements
+  ▸ Pay Stubs — [Year]
+
+BOX 3: HEALTH & PERSONAL
+  ▸ Medical EOBs — [Year]
+  ▸ Prescriptions & Receipts — [Year]
+  ▸ Dental / Vision — [Year]
+  ▸ Immunizations & Records (keep forever)
+  ▸ IDs & Certificates (keep forever)
+  ▸ Sentimental / Kids' Keepsakes</code></pre>
+      
+      <h4>Annual Maintenance (every January)</h4>
+      <ol>
+        <li>Pull last year's folders. Move to "ARCHIVE" box in closet.</li>
+        <li>Make fresh folders for new year.</li>
+        <li>Shred anything >7 years (tax) or >1 year (statements, EOBs).</li>
+        <li>Takes 30 minutes. Do it during a weekly session.</li>
+      </ol>
+      
+      <h3>Digital Backup (Optional, Low-Effort)</h3>
+      <ul>
+        <li><strong>Phone app:</strong> Adobe Scan, Microsoft Lens, or Notes app (iOS/Android) — free, no account needed.</li>
+        <li><strong>Scan only:</strong> Tax docs, IDs, insurance cards, medical records you might need away from home.</li>
+        <li><strong>Naming convention:</strong> <code>YYYY-MM-DD_CATEGORY_Description</code> (e.g., <code>2026-01-15_TAX_W2_EmployerName</code>)</li>
+        <li><strong>Storage:</strong> Local phone storage + auto-backup to cloud (iCloud/Google Drive/OneDrive) — already on your phone.</li>
+        <li><strong>Do not scan everything.</strong> Only "if I lost this, I'd be screwed" items.</li>
+      </ul>
+      
+      <h3>The "Go Bag" (Emergency Ready)</h3>
+      <p>One folder/envelope in a known spot with:</p>
+      <ul>
+        <li>Copies of IDs (driver's license, passport, SSN card)</li>
+        <li>Insurance cards (health, auto, home/renters)</li>
+        <li>Medication list + allergies</li>
+        <li>Emergency contacts</li>
+        <li>$100 cash</li>
+        <li>Updated every 6 months (calendar reminder)</li>
+      </ul>
+    </section>
+    
+    <section id="quickstart">
+      <h2>Quick-Start Checklist (Print This Page)</h2>
+      <ul class="checklist">
+        <li>Print labels (<code>labels/container-labels.svg</code>)</li>
+        <li>Cut labels, tape to 6–8 containers</li>
+        <li>Set up sorting station (kitchen table/counter)</li>
+        <li>Set 5-min timer</li>
+        <li>Sort today's mail (one piece at a time)</li>
+        <li>Empty TRASH/RECYCLE</li>
+        <li>Schedule weekly 20-min session (calendar)</li>
+        <li>Mark Day 1 on streak calendar</li>
+        <li>Celebrate: "I started."</li>
+      </ul>
+    </section>
+    
+    <section id="closing">
+      <h2>You're Not Alone</h2>
+      <p>This guide was built for real people with real brains that hate paperwork. Thousands of us use this exact system — 5 minutes daily, 20 minutes weekly, physical labels, zero shame.</p>
+      
+      <div class="mantra">You don't have to do it perfectly. You just have to do it 5 minutes at a time.</div>
+      
+      <p>The pile didn't appear in one day. It won't disappear in one day. But <em>today</em>, you sorted 5 pieces. <em>This week</em>, you paid the electric bill. <em>Next month</em>, you'll open the mailbox without dread.</p>
+      
+      <p><strong>That's the win.</strong></p>
+      
+      <p style="text-align: center; margin-top: 32px; font-size: 14px; color: var(--muted);">
+        Credit: Asdale Dynamics, LLC<br>
+        Part of the Low-Energy Life Admin series<br>
+        License: MIT — see LICENSE file
+      </p>
+    </section>
+  </main>
+  
+  <footer>
+    <p>Low-Energy Paperwork Guide &copy; 2026 Asdale Dynamics, LLC</p>
+    <p>Licensed under MIT — <a href="../LICENSE">View License</a></p>
+    <p>Source: <a href="https://github.com/asdale-dynamics/low-energy-paperwork-guide">GitHub Repository</a></p>
+  </footer>
+</body>
+</html>

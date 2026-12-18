@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="700" viewBox="0 0 1050 700">
+  <!-- Timer Cards - 6 cards, 3.5x2" each (350x200px at 100 DPI) -->
+  <!-- 3 columns x 2 rows on 8.5x11" paper -->
+  
+  <defs>
+    <style>
+      .card-bg { fill: #fafafa; }
+      .card-border { fill: none; stroke: #ddd; stroke-width: 2; }
+      .card-accent { fill: none; stroke-width: 6; stroke-linecap: round; }
+      .card-title { font: bold 28px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #1a1a1a; text-anchor: middle; }
+      .card-body { font: 18px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #444; text-anchor: middle; }
+      .cut-line { stroke: #999; stroke-width: 1; stroke-dasharray: 8 4; }
+    </style>
+  </defs>
+  
+  <rect width="1050" height="700" fill="white"/>
+  
+  <!-- Card positions: 3 cols x 2 rows -->
+  <!-- Col 0: x=0, Col 1: x=350, Col 2: x=700 -->
+  <!-- Row 0: y=0, Row 1: y=350 -->
+  
+  <!-- Card 1: 5 MIN SORT (Orange) -->
+  <g transform="translate(0, 0)">
+    <rect class="card-bg" x="10" y="10" width="330" height="330" rx="12"/>
+    <rect class="card-border" x="10" y="10" width="330" height="330" rx="12"/>
+    <line class="card-accent" x1="25" y1="175" x2="315" y2="175" stroke="#fd7e14"/>
+    <text class="card-title" x="175" y="140">5 MIN SORT → DONE</text>
+    <text class="card-body" x="175" y="210">Set timer. One piece. Match label. Drop. Timer dings = stop.</text>
+  </g>
+  
+  <!-- Card 2: 1 PIECE AT A TIME (Blue) -->
+  <g transform="translate(350, 0)">
+    <rect class="card-bg" x="10" y="10" width="330" height="330" rx="12"/>
+    <rect class="card-border" x="10" y="10" width="330" height="330" rx="12"/>
+    <line class="card-accent" x1="25" y1="175" x2="315" y2="175" stroke="#0d6efd"/>
+    <text class="card-title" x="175" y="140">1 PIECE AT A TIME</text>
+    <text class="card-body" x="175" y="210">No batches. No "I'll do 10." One. Then next. Then next.</text>
+  </g>
+  
+  <!-- Card 3: NO DECISIONS (Green) -->
+  <g transform="translate(700, 0)">
+    <rect class="card-bg" x="10" y="10" width="330" height="330" rx="12"/>
+    <rect class="card-border" x="10" y="10" width="330" height="330" rx="12"/>
+    <line class="card-accent" x1="25" y1="175" x2="315" y2="175" stroke="#198754"/>
+    <text class="card-title" x="175" y="140">NO DECISIONS — JUST MATCH</text>
+    <text class="card-body" x="175" y="210">The label decides. You just match. Brain off. Hands on.</text>
+  </g>
+  
+  <!-- Card 4: TRASH THE ENVELOPE (Gray) -->
+  <g transform="translate(0, 350)">
+    <rect class="card-bg" x="10" y="10" width="330" height="330" rx="12"/>
+    <rect class="card-border" x="10" y="10" width="330" height="330" rx="12"/>
+    <line class="card-accent" x1="25" y1="175" x2="315" y2="175" stroke="#6c757d"/>
+    <text class="card-title" x="175" y="140">TRASH THE ENVELOPE</text>
+    <text class="card-body" x="175" y="210">Junk mail: don't open. Whole envelope → recycle. Saves 80% time.</text>
+  </g>
+  
+  <!-- Card 5: SHRED THE SENSITIVE (Red) -->
+  <g transform="translate(350, 350)">
+    <rect class="card-bg" x="10" y="10" width="330" height="330" rx="12"/>
+    <rect class="card-border" x="10" y="10" width="330" height="330" rx="12"/>
+    <line class="card-accent" x1="25" y1="175" x2="315" y2="175" stroke="#dc3545"/>
+    <text class="card-title" x="175" y="140">SHRED THE SENSITIVE</text>
+    <text class="card-body" x="175" y="210">SSN, account #, medical, pre-approved offers → shred bin.</text>
+  </g>
+  
+  <!-- Card 6: DONE > PERFECT (Purple) -->
+  <g transform="translate(700, 350)">
+    <rect class="card-bg" x="10" y="10" width="330" height="330" rx="12"/>
+    <rect class="card-border" x="10" y="10" width="330" height="330" rx="12"/>
+    <line class="card-accent" x1="25" y1="175" x2="315" y2="175" stroke="#6f42c1"/>
+    <text class="card-title" x="175" y="140">DONE &gt; PERFECT</text>
+    <text class="card-body" x="175" y="210">3 pieces sorted &gt; 0 pieces perfect. Progress compounds.</text>
+  </g>
+  
+  <!-- Cut lines -->
+  <line class="cut-line" x1="350" y1="10" x2="350" y2="690"/>
+  <line class="cut-line" x1="700" y1="10" x2="700" y2="690"/>
+  <line class="cut-line" x1="10" y1="350" x2="1040" y2="350"/>
+  
+</svg>

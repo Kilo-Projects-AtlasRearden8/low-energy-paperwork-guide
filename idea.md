@@ -1,0 +1,6 @@
+Problem: Adults with ADHD (and anyone with low executive function) let mail, bills, and forms pile up for weeks until a crisis — shut-off notice, missed tax deadline, expired ID — forces a frantic all-nighter. Example: Sarah, 34, ADHD, finds 47 pieces of unsorted mail on her kitchen counter; she misses a $287 electric bill, power gets cut, she pays $150 reconnect fee + late charges.
+Who: Adults 25–55 with ADHD/executive dysfunction, low energy, shame around paperwork; renters/homeowners who manage their own bills; not served by complex productivity systems.
+Today: They try "inbox zero" apps, color-coded filing systems, or weekend marathons — all require sustained focus, decision-making, and energy they don't have. Piles grow; shame grows; crisis hits.
+Alternatives: (1) "FlyLady" baby-step emails — good habit building but no paperwork-specific sorting labels, no printable physical tools, assumes daily email access. (2) "ADHD-friendly" Notion templates — require digital setup, screen time, ongoing maintenance; not printable, not usable during mail-sort at kitchen counter.
+Why this wins: Physical, printable, 5-minute micro-sessions, zero decisions per item (pre-labeled categories), shame-free language, works offline at the kitchen table, no app/setup/account needed.
+VERDICT: BUILD

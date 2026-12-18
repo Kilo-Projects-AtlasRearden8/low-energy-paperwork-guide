@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <!-- Mystery Sticky Notes - 3x3" each, 12 per sheet (3 cols x 4 rows) -->
+  <!-- Print on 3x3" printable sticky note paper -->
+  
+  <defs>
+    <style>
+      .sticky-bg { fill: #fff9c4; }  /* Pale yellow sticky color */
+      .sticky-border { fill: none; stroke: #fbc02d; stroke-width: 2; }
+      .sticky-title { font: bold 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #1a1a1a; text-anchor: middle; }
+      .sticky-item { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #333; }
+      .sticky-footer { font: bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #dc3545; text-anchor: middle; }
+      .cut-line { stroke: #999; stroke-width: 1; stroke-dasharray: 6 3; }
+    </style>
+  </defs>
+  
+  <rect width="900" height="900" fill="white"/>
+  
+  <!-- 3 columns x 4 rows = 12 stickies -->
+  <!-- Each sticky: 300x225px (3x3" at 100 DPI) -->
+  <!-- Col 0: x=0, Col 1: x=300, Col 2: x=600 -->
+  <!-- Row 0: y=0, Row 1: y=225, Row 2: y=450, Row 3: y=675 -->
+  
+  <!-- Sticky content template -->
+  <g id="sticky-template">
+    <rect class="sticky-bg" x="5" y="5" width="290" height="215" rx="4"/>
+    <rect class="sticky-border" x="5" y="5" width="290" height="215" rx="4"/>
+    <text class="sticky-title" x="150" y="28">MYSTERY PAPER?</text>
+    
+    <!-- Checklist items -->
+    <text class="sticky-item" x="20" y="50">☐ Bill? → PAY NOW</text>
+    <text class="sticky-item" x="20" y="70">☐ Form to fill? → ACTION NEEDED</text>
+    <text class="sticky-item" x="20" y="90">☐ Insurance/car/house? → FILE: HOUSE/AUTO</text>
+    <text class="sticky-item" x="20" y="110">☐ Bank/tax/investment? → FILE: MONEY</text>
+    <text class="sticky-item" x="20" y="130">☐ Medical/dental? → FILE: HEALTH</text>
+    <text class="sticky-item" x="20" y="150">☐ ID/certificate? → FILE: PERSONAL</text>
+    <text class="sticky-item" x="20" y="170">☐ Trash/junk? → TRASH</text>
+    <text class="sticky-item" x="20" y="190">☐ Has SSN/account #? → SHRED</text>
+    
+    <!-- Footer -->
+    <line x1="20" y1="200" x2="280" y2="200" stroke="#fbc02d" stroke-width="1"/>
+    <text class="sticky-footer" x="150" y="212">Still stuck? → ACTION NEEDED (decide later)</text>
+  </g>
+  
+  <!-- Place 12 stickies -->
+  <use href="#sticky-template" transform="translate(0, 0)"/>
+  <use href="#sticky-template" transform="translate(300, 0)"/>
+  <use href="#sticky-template" transform="translate(600, 0)"/>
+  
+  <use href="#sticky-template" transform="translate(0, 225)"/>
+  <use href="#sticky-template" transform="translate(300, 225)"/>
+  <use href="#sticky-template" transform="translate(600, 225)"/>
+  
+  <use href="#sticky-template" transform="translate(0, 450)"/>
+  <use href="#sticky-template" transform="translate(300, 450)"/>
+  <use href="#sticky-template" transform="translate(600, 450)"/>
+  
+  <use href="#sticky-template" transform="translate(0, 675)"/>
+  <use href="#sticky-template" transform="translate(300, 675)"/>
+  <use href="#sticky-template" transform="translate(600, 675)"/>
+  
+  <!-- Cut lines -->
+  <line class="cut-line" x1="300" y1="5" x2="300" y2="895"/>
+  <line class="cut-line" x1="600" y1="5" x2="600" y2="895"/>
+  <line class="cut-line" x1="5" y1="225" x2="895" y2="225"/>
+  <line class="cut-line" x1="5" y1="450" x2="895" y2="450"/>
+  <line class="cut-line" x1="5" y1="675" x2="895" y2="675"/>
+  
+</svg>
