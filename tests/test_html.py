@@ -101,8 +101,10 @@ class HTMLValidator(HTMLParser):
         pass
 
 
-def test_html_file(html_path):
+def test_html_file(html_path=None):
     """Run all validation tests on the HTML file."""
+    if html_path is None:
+        html_path = PROJECT_ROOT / 'site' / 'index.html'
     print(f"Testing: {html_path}")
     
     with open(html_path, 'r', encoding='utf-8') as f:
@@ -189,13 +191,7 @@ def test_html_file(html_path):
 
 
 def main():
-    html_path = PROJECT_ROOT / 'site' / 'index.html'
-    
-    if not html_path.exists():
-        print(f"FAIL: HTML file not found at {html_path}")
-        sys.exit(1)
-    
-    results = test_html_file(html_path)
+    results = test_html_file()
     
     print("\n" + "=" * 60)
     print("TEST RESULTS")
